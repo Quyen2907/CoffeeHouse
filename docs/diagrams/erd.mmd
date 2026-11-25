@@ -1,0 +1,67 @@
+erDiagram
+    NhanVien ||--o| TaiKhoan : "co"
+    NhanVien ||--o{ HoaDon : "lap"
+    KhachHang |o--o{ HoaDon : "mua"
+    Ban |o--o{ HoaDon : "phuc_vu"
+    DanhMuc ||--o{ SanPham : "chua"
+    HoaDon ||--|{ ChiTietHoaDon : "gom"
+    SanPham ||--o{ ChiTietHoaDon : "duoc_ban"
+
+    NhanVien {
+        int MaNV PK
+        nvarchar HoTen
+        varchar SoDienThoai UK
+        nvarchar DiaChi
+        nvarchar ChucVu
+        date NgayVaoLam
+        bit TrangThai
+    }
+    TaiKhoan {
+        int MaTK PK
+        varchar TenDangNhap UK
+        varchar MatKhau
+        nvarchar VaiTro
+        bit TrangThai
+        int MaNV FK
+    }
+    KhachHang {
+        int MaKH PK
+        nvarchar HoTen
+        varchar SoDienThoai UK
+        nvarchar DiaChi
+    }
+    DanhMuc {
+        int MaDM PK
+        nvarchar TenDM UK
+        nvarchar MoTa
+    }
+    SanPham {
+        int MaSP PK
+        nvarchar TenSP UK
+        decimal GiaBan
+        int MaDM FK
+        bit TrangThai
+    }
+    Ban {
+        int MaBan PK
+        nvarchar TenBan UK
+        nvarchar TrangThai
+    }
+    HoaDon {
+        int MaHD PK
+        datetime NgayLap
+        int MaNV FK
+        int MaKH FK
+        int MaBan FK
+        decimal GiamGia
+        decimal TongTien
+        nvarchar PhuongThucTT
+        nvarchar TrangThai
+    }
+    ChiTietHoaDon {
+        int MaHD PK
+        int MaSP PK
+        int SoLuong
+        decimal DonGia
+        decimal ThanhTien
+    }

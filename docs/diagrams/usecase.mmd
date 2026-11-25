@@ -1,0 +1,24 @@
+flowchart LR
+    NV(["Nhân viên"])
+    AD(["Admin"])
+    AD -. "kế thừa quyền" .-> NV
+    subgraph HT["Hệ thống Coffee House"]
+        U1(["Đăng nhập / Đăng xuất"])
+        U2(["Bán hàng và thanh toán"])
+        U3(["Xem, tìm, in hóa đơn"])
+        U4(["Quản lý khách hàng"])
+        U5(["Quản lý bàn, chuyển bàn"])
+        U6(["Quản lý sản phẩm, danh mục"])
+        U7(["Quản lý nhân viên"])
+        U8(["Quản lý tài khoản"])
+        U9(["Thống kê doanh thu"])
+    end
+    NV --- U1
+    NV --- U2
+    NV --- U3
+    NV --- U4
+    NV --- U5
+    AD --- U6
+    AD --- U7
+    AD --- U8
+    AD --- U9
